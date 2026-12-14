@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId}/documents/{documentId} {
+      function isOwner() {
+        return request.auth != null && request.auth.uid == userId;
+      }
+      function validDocument() {
+        return request.resource.data.keys().hasOnly([
+          'id', 'title', 'text', 'createdAt', 'updatedAt',
+          'favorite', 'source', 'category', 'lastPosition'
+        ]) && request.resource.data.id == documentId
+          && request.resource.data.title is string
+          && request.resource.data.text is string
+          && request.resource.data.text.size() <= 200000
+          && request.resource.data.favorite is bool
+          && request.resource.data.source is string
+          && request.resource.data.category is string
+          && request.resource.data.lastPosition is int;
+      }
+      allow get, list: if isOwner();
+      allow create, update: if isOwner() && validDocument();
+      allow delete: if isOwner();
+    }
+    // Voice profiles can only be managed via Firebase-verified backend Admin SDK.
+    match /users/{userId}/voice_profiles/{voiceId} {
+      allow read, write: if false;
+    }
+  }
+}

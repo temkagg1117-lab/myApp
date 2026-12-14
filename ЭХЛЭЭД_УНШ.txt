@@ -1,0 +1,30 @@
+VOICEFLOW AI v1.2 — WINDOWS LOCAL FASTER-WHISPER (ҮНЭГҮЙ)
+====================================================
+
+1. ХУУЧИН Node meeting_server ажиллаж байгаа PowerShell цонхонд Ctrl+C дарж зогсооно.
+2. Төслөө backup хийнэ. Нэмэлт кодын ZIP-ийн доторх файлуудыг
+   C:\Users\Gg_4_e\voiceflow_ai_flutter\ хавтсанд яг ижил замаар хуулна.
+   (Бүрэн төсөл ZIP ашиглавал хуучин тохируулгууд, android/, .env зэргийг
+    шууд дарж солихгүй; эхлээд backup хийж, шаардлагатайг нэгтгэнэ.)
+3. Windows дээр Python 3.11 эсвэл 3.12 64-bit суулгана. `py -0p`-ээр шалгана.
+4. PowerShell #1:
+   cd C:\Users\Gg_4_e\voiceflow_ai_flutter
+   powershell -ExecutionPolicy Bypass -File .\tool\setup_local_whisper.ps1
+   powershell -ExecutionPolicy Bypass -File .\tool\start_meeting_server.ps1
+   (CPU/RAM багатай бол эхний командыг -Model base сонголттой ажиллуул.)
+5. PowerShell #2:
+   Invoke-RestMethod http://127.0.0.1:8081/health
+   & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" reverse tcp:8081 tcp:8081
+   powershell -ExecutionPolicy Bypass -File .\tool\run_android_meeting.ps1
+6. Утас: Хурлын бичлэг → Монгол → Зөвшөөрөл → Текст болгох, цэгцлэх
+   → Миний санд хадгалах (SQLite) → Дуугаар уншуулах (TTS).
+
+ХУУЧИН OPENAI_API_KEY шаардлагагүй. meeting_server/.env файлаа GitHub-д бүү оруул.
+Анх Whisper model татахад интернэт, хангалттай зай хэрэгтэй. Дараа нь локал.
+Хурлын тэмдэглэлийн алдааг эх бичлэгтэй тулгаж шалга.
+
+Дэлгэрэнгүй: voiceflow_ai_flutter/docs/meeting_transcription_setup.md
+
+ТУРШИЛТ: Python API + форматлах кодын 9 автомат тест амжилттай.
+Энэ орчинд Windows төхөөрөмж/Flutter SDK, жинхэнэ Whisper загвараар
+бичлэг таних туршилт хийгдээгүй. Компьютер дээрээ баталгаажуулна уу.

@@ -1,0 +1,6 @@
+<!-- Copy these permission entries into android/app/src/main/AndroidManifest.xml
+     under the <manifest> tag, BEFORE <application>. Camera is optional with
+     image_picker; RECORD_AUDIO is required for AudioRecorder. -->
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.RECORD_AUDIO" />
+<uses-permission android:name="android.permission.CAMERA" />

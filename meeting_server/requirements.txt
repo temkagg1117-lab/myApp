@@ -1,0 +1,6 @@
+# Windows Python 3.11 or 3.12 recommended. No OpenAI API needed.
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+python-multipart>=0.0.12,<1
+python-dotenv>=1.0,<2
+faster-whisper>=1.1.1,<2
